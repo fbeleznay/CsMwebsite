@@ -126,6 +126,7 @@
       imgEl.className = 'slideshow-image';
       imgEl.src = images[0];
       imgEl.alt = `${groupTitle} - 1`;
+      imgEl.loading = 'lazy';
       imgEl.addEventListener('click', () => openLightbox(imgEl.src, imgEl.alt));
       stage.appendChild(imgEl);
 
