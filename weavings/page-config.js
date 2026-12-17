@@ -37,7 +37,7 @@ const PAGE_CONFIG = {
         hu: "Kitűzők",
         en: "Brouches"
       },
-      count: 7,
+      count: 11,
       description: {
         hu: "...",
         en: "..."
@@ -49,7 +49,7 @@ const PAGE_CONFIG = {
         hu: "Gombok",
         en: "Buttons"
       },
-      count: 11,
+      count: 7,
       description: {
         hu: "...",
         en: "..."
