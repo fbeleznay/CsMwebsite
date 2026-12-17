@@ -49,13 +49,118 @@
     </div>
   </footer>
 
-  <script src="../config.js"></script>
+
+<script src="../config.js"></script>
   <script src="page-config.js"></script>
   <script>
     let currentLang = localStorage.getItem('siteLang') || SITE_CONFIG.defaultLang;
-    const detectedImagesCache = {};
-    // Track which group indices are currently expanded (all collapsed by default)
+    try {
+      localStorage.setItem('siteLang', currentLang);
+    } catch (e) {}
+
     const expandedGroups = new Set();
+
+    const firstImageCache = {};
+    const fullImagesCache = {};
+    const remainingPromises = {};
+
+    // Priority queues: 'high' = expanded group, 'normal' = first images, 'low' = background remaining images
+    const queues = {
+      high: [],
+      normal: [],
+      low: []
+    };
+    let activeWorkers = 0;
+    const MAX_CONCURRENT_PROBES = 4;
+
+    function runQueue() {
+      while (activeWorkers < MAX_CONCURRENT_PROBES) {
+        const nextTask = queues.high.shift() || queues.normal.shift() || queues.low.shift();
+        if (!nextTask) break;
+
+        activeWorkers++;
+        const { imgPath, resolve } = nextTask;
+        const img = new Image();
+        img.onload = () => {
+          activeWorkers--;
+          resolve(true);
+          runQueue();
+        };
+        img.onerror = () => {
+          activeWorkers--;
+          resolve(false);
+          runQueue();
+        };
+        img.src = imgPath;
+      }
+    }
+
+    function enqueueImageCheck(imgPath, priority = 'normal') {
+      return new Promise(resolve => {
+        queues[priority].push({ imgPath, resolve });
+        runQueue();
+      });
+    }
+
+    // Stage 1: Check only <folder>/<folder>-1.jpg
+    async function probeFirstImage(folderName, priority = 'normal') {
+      if (Object.prototype.hasOwnProperty.call(firstImageCache, folderName)) {
+        return firstImageCache[folderName];
+      }
+
+      const firstPath = `${folderName}/${folderName}-1.jpg`;
+      const exists = await enqueueImageCheck(firstPath, priority);
+      const result = exists ? firstPath : null;
+
+      if (!Object.prototype.hasOwnProperty.call(firstImageCache, folderName)) {
+        firstImageCache[folderName] = result;
+      }
+      if (!exists) {
+        fullImagesCache[folderName] = [];
+      }
+      return firstImageCache[folderName];
+    }
+
+    // Stage 2: Load remaining images (<folder>/<folder>-2.jpg, -3.jpg, ...)
+    async function loadAllFolderImages(folderName, priority = 'low') {
+      if (fullImagesCache[folderName]) {
+        return fullImagesCache[folderName];
+      }
+
+      if (!remainingPromises[folderName]) {
+        remainingPromises[folderName] = (async () => {
+          const firstImg = await probeFirstImage(folderName, priority);
+          if (!firstImg) {
+            fullImagesCache[folderName] = [];
+            return [];
+          }
+
+          const found = [firstImg];
+          let index = 2;
+          const maxSafetyLimit = 100;
+
+          while (index <= maxSafetyLimit) {
+            const imgPath = `${folderName}/${folderName}-${index}.jpg`;
+            const activePriority = remainingPromises[folderName]._priority || priority;
+            const exists = await enqueueImageCheck(imgPath, activePriority);
+            if (exists) {
+              found.push(imgPath);
+              index++;
+            } else {
+              break;
+            }
+          }
+
+          fullImagesCache[folderName] = found;
+          return found;
+        })();
+        remainingPromises[folderName]._priority = priority;
+      } else if (priority === 'high') {
+        remainingPromises[folderName]._priority = 'high';
+      }
+
+      return remainingPromises[folderName];
+    }
 
     const LIGHTBOX = document.getElementById('lightbox');
     const LIGHTBOX_IMG = document.getElementById('lightbox-img');
@@ -81,84 +186,6 @@
         closeLightbox();
       }
     });
-
-    function getCollapseLabel(lang, globalText) {
-      if (globalText && globalText.collapseBtn) {
-        return globalText.collapseBtn;
-      }
-      return lang === 'en' ? '▲ Collapse' : '▲ Összecsukás';
-    }
-
-
-const firstImageCache = {};
-    const fullImagesCache = {};
-    const remainingPromiseCache = {};
-
-    function checkImageExists(imgPath) {
-      return new Promise(resolve => {
-        const img = new Image();
-        img.onload = () => resolve(true);
-        img.onerror = () => resolve(false);
-        img.src = imgPath;
-      });
-    }
-
-    // Stage 1: Check only the first image (<folder>/<folder>-1.jpg)
-    async function probeFirstImage(folderName) {
-      if (Object.prototype.hasOwnProperty.call(firstImageCache, folderName)) {
-        return firstImageCache[folderName];
-      }
-
-      const firstPath = `${folderName}/${folderName}-1.jpg`;
-      const exists = await checkImageExists(firstPath);
-      const result = exists ? firstPath : null;
-      firstImageCache[folderName] = result;
-
-      if (!exists) {
-        fullImagesCache[folderName] = [];
-      }
-
-      return result;
-    }
-
-    // Stage 2: Load remaining images (<folder>/<folder>-2.jpg, -3.jpg, ...)
-    async function loadAllFolderImages(folderName) {
-      if (fullImagesCache[folderName]) {
-        return fullImagesCache[folderName];
-      }
-
-      if (remainingPromiseCache[folderName]) {
-        return remainingPromiseCache[folderName];
-      }
-
-      remainingPromiseCache[folderName] = (async () => {
-        const firstImg = await probeFirstImage(folderName);
-        if (!firstImg) {
-          fullImagesCache[folderName] = [];
-          return [];
-        }
-
-        const found = [firstImg];
-        let index = 2;
-        const maxSafetyLimit = 100;
-
-        while (index <= maxSafetyLimit) {
-          const imgPath = `${folderName}/${folderName}-${index}.jpg`;
-          const exists = await checkImageExists(imgPath);
-          if (exists) {
-            found.push(imgPath);
-            index++;
-          } else {
-            break;
-          }
-        }
-
-        fullImagesCache[folderName] = found;
-        return found;
-      })();
-
-      return remainingPromiseCache[folderName];
-    }
 
     function buildSlideshow(images, groupTitle) {
       let currentSlide = 0;
@@ -256,7 +283,16 @@ const firstImageCache = {};
       return lang === 'en' ? '▲ Collapse' : '▲ Összecsukás';
     }
 
-    async function renderPage(lang) {
+    function attachThumbnail(summaryBtn, firstImg, groupTitle) {
+      if (!firstImg || summaryBtn.querySelector('.group-preview-thumb')) return;
+      const previewImg = document.createElement('img');
+      previewImg.src = firstImg;
+      previewImg.alt = `${groupTitle} preview`;
+      previewImg.className = 'group-preview-thumb';
+      summaryBtn.prepend(previewImg);
+    }
+
+    function renderPage(lang) {
       const globalText = SITE_CONFIG.text[lang];
       const pageTitle = PAGE_CONFIG.title[lang] || PAGE_CONFIG.title.hu;
       const collapseLabel = getCollapseLabel(lang, globalText);
@@ -370,29 +406,28 @@ const firstImageCache = {};
 
         bodyDiv.appendChild(createCollapseButton('collapse-bottom'));
 
-        let hasFullSlideshow = false;
+        let renderedSlideCount = 0;
 
-        function populateSlideshow(images) {
+        function updateSlideshow(images) {
           if (!images || images.length === 0) return;
+          if (images.length <= renderedSlideCount) return;
+          renderedSlideCount = images.length;
           slideshowSlot.innerHTML = '';
           slideshowSlot.appendChild(buildSlideshow(images, groupTitle));
         }
 
-        function ensureGroupImagesLoaded(prioritize) {
+        function loadGroupImages(priority) {
           if (!group.folder) return;
-          if (fullImagesCache[group.folder] && !hasFullSlideshow) {
-            hasFullSlideshow = true;
-            populateSlideshow(fullImagesCache[group.folder]);
+          if (fullImagesCache[group.folder]) {
+            updateSlideshow(fullImagesCache[group.folder]);
             return;
           }
-          if (prioritize || isExpanded) {
-            loadAllFolderImages(group.folder).then(images => {
-              if (images.length > 0 && !hasFullSlideshow) {
-                hasFullSlideshow = true;
-                populateSlideshow(images);
-              }
-            });
+          if (firstImageCache[group.folder] && renderedSlideCount === 0) {
+            updateSlideshow([firstImageCache[group.folder]]);
           }
+          loadAllFolderImages(group.folder, priority).then(images => {
+            updateSlideshow(images);
+          });
         }
 
         summaryBtn.addEventListener('click', () => {
@@ -401,12 +436,7 @@ const firstImageCache = {};
           bodyDiv.style.display = 'block';
           section.classList.add('is-expanded');
           summaryBtn.setAttribute('aria-expanded', 'true');
-
-          // Show first image immediately if available, and prioritize remaining images
-          if (firstImageCache[group.folder] && !hasFullSlideshow) {
-            populateSlideshow([firstImageCache[group.folder]]);
-          }
-          ensureGroupImagesLoaded(true);
+          loadGroupImages('high');
         });
 
         summaryBtn.style.display = isExpanded ? 'none' : 'flex';
@@ -416,53 +446,44 @@ const firstImageCache = {};
         container.appendChild(section);
 
         if (group.folder) {
-          groupJobs.push({ folder: group.folder, summaryBtn, groupTitle, ensureGroupImagesLoaded, isExpanded });
+          groupJobs.push({
+            index: i,
+            folder: group.folder,
+            summaryBtn,
+            groupTitle,
+            isExpanded,
+            loadGroupImages
+          });
         }
       }
 
-      // Phase 1: Load first image of every group right away for collapsed thumbnails
-      for (const job of groupJobs) {
-        probeFirstImage(job.folder).then(firstImg => {
-          if (firstImg && !job.summaryBtn.querySelector('.group-preview-thumb')) {
-            const previewImg = document.createElement('img');
-            previewImg.src = firstImg;
-            previewImg.alt = `${job.groupTitle} preview`;
-            previewImg.className = 'group-preview-thumb';
-            job.summaryBtn.prepend(previewImg);
+      // Phase 1: Check first images of all groups (high priority if already expanded)
+      const firstImagePromises = groupJobs.map(job => {
+        const prio = job.isExpanded ? 'high' : 'normal';
+        return probeFirstImage(job.folder, prio).then(firstImg => {
+          if (firstImg) {
+            attachThumbnail(job.summaryBtn, firstImg, job.groupTitle);
           }
           if (job.isExpanded) {
-            job.ensureGroupImagesLoaded(true);
+            job.loadGroupImages('high');
           }
         });
-      }
+      });
 
-      // Phase 2: After first images are queued, load remaining images for each group in the background
-      Promise.all(groupJobs.map(job => probeFirstImage(job.folder))).then(() => {
+      // Phase 2: Once first images have been queued, load remaining images in background
+      Promise.all(firstImagePromises).then(() => {
         for (const job of groupJobs) {
-          loadAllFolderImages(job.folder).then(images => {
-            if (images.length > 0) {
-              job.ensureGroupImagesLoaded(false);
-              if (fullImagesCache[job.folder]) {
-                // If already expanded, upgrade to full slideshow
-                if (expandedGroups.has(groupJobs.indexOf(job))) {
-                  job.populateSlideshow?.(images);
-                }
-              }
-            }
-          });
+          const prio = expandedGroups.has(job.index) ? 'high' : 'low';
+          job.loadGroupImages(prio);
         }
       });
     }
 
-
-
-
-
-
-
     function setLanguage(lang) {
       currentLang = lang;
-      localStorage.setItem('siteLang', lang);
+      try {
+        localStorage.setItem('siteLang', lang);
+      } catch (e) {}
       document.documentElement.lang = lang;
 
       document.getElementById('btn-hu').classList.toggle('active', lang === 'hu');
@@ -473,6 +494,9 @@ const firstImageCache = {};
 
     setLanguage(currentLang);
   </script>
+
+
+
 
 </body>
 </html>
