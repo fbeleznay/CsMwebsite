@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="doc-title">CsM Kézműves Műhely</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- COMPACT SUBPAGE HEADER -->
+  <header class="site-header subpage-header">
+    <div class="header-overlay">
+      <div class="top-bar">
+        <a href="../index.html" id="back-home-link" class="back-link">← Vissza a főoldalra</a>
+        <nav class="lang-switcher" aria-label="Language selection">
+          <button type="button" id="btn-hu" class="lang-btn active" onclick="setLanguage('hu')">HU</button>
+          <span class="lang-divider">|</span>
+          <button type="button" id="btn-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
+        </nav>
+      </div>
+
+      <a href="../index.html" class="logo-card compact-logo-card">
+        <img src="../images/CsMlogo.svg" alt="CsM Logo" class="site-logo">
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <!-- UNDER CONSTRUCTION NOTICE (Controlled by INSTRUCTION_CONFIG.underConstruction) -->
+    <div id="construction-banner" class="construction-banner" role="note"></div>
+
+    <article class="instruction-article">
+      <header class="category-page-header">
+        <h1 id="instruction-title"></h1>
+        <p id="instruction-intro" class="category-intro"></p>
+      </header>
+
+      <div id="instruction-blocks" class="instruction-blocks"></div>
+    </article>
+  </main>
+
+  <!-- FULL-RESOLUTION LIGHTBOX -->
+  <div id="lightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Full resolution image">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close">&times;</button>
+    <img id="lightbox-img" class="lightbox-image" src="" alt="">
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p id="copyright-text" class="copyright"></p>
+    </div>
+  </footer>
+
+  <script src="../config.js"></script>
+  <script src="page-config.js"></script>
+  <script>
+    let currentLang = localStorage.getItem('siteLang') || SITE_CONFIG.defaultLang;
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    function openLightbox(src, alt) {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt;
+      lightbox.classList.add('open');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightboxImg.src = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+        closeLightbox();
+      }
+    });
+
+    function getLocalized(obj, lang) {
+      if (!obj) return '';
+      return obj[lang] || obj.hu || obj.en || '';
+    }
+
+    function renderInstructionPage(lang) {
+      const globalText = SITE_CONFIG.text[lang];
+      const title = getLocalized(INSTRUCTION_CONFIG.title, lang);
+      const intro = getLocalized(INSTRUCTION_CONFIG.intro, lang);
+
+      document.getElementById('doc-title').textContent = `${title} – ${globalText.pageTitle}`;
+      document.getElementById('back-home-link').textContent = globalText.backHome;
+      document.getElementById('copyright-text').textContent = globalText.copyright;
+      document.getElementById('instruction-title').textContent = title;
+
+      const introEl = document.getElementById('instruction-intro');
+      introEl.textContent = intro;
+      introEl.style.display = intro ? 'block' : 'none';
+
+      const container = document.getElementById('instruction-blocks');
+      container.innerHTML = '';
+
+      const bannerEl = document.getElementById('construction-banner');
+      const isUnderConstruction = Boolean(INSTRUCTION_CONFIG.underConstruction);
+      const noticeText = getLocalized(INSTRUCTION_CONFIG.underConstructionNotice, lang);
+
+      if (isUnderConstruction && noticeText) {
+        bannerEl.textContent = noticeText;
+        bannerEl.style.display = 'block';
+      } else {
+        bannerEl.textContent = '';
+        bannerEl.style.display = 'none';
+      }
+
+      (INSTRUCTION_CONFIG.blocks || []).forEach(block => {
+        if (block.type === 'heading') {
+          const h2 = document.createElement('h2');
+          h2.className = 'instruction-heading';
+          h2.textContent = getLocalized(block, lang);
+          container.appendChild(h2);
+        } else if (block.type === 'paragraph') {
+          const p = document.createElement('p');
+          p.className = 'instruction-paragraph';
+          p.textContent = getLocalized(block, lang);
+          container.appendChild(p);
+        } else if (block.type === 'image' && block.file) {
+          const figure = document.createElement('figure');
+          figure.className = 'instruction-figure';
+
+          const altText = getLocalized(block.alt, lang) || getLocalized(block.caption, lang) || title;
+          const img = document.createElement('img');
+          img.src = block.file;
+          img.alt = altText;
+          img.className = 'instruction-image';
+          img.addEventListener('click', () => openLightbox(img.src, altText));
+          figure.appendChild(img);
+
+          const captionText = getLocalized(block.caption, lang);
+          if (captionText) {
+            const figcaption = document.createElement('figcaption');
+            figcaption.className = 'instruction-caption';
+            figcaption.textContent = captionText;
+            figure.appendChild(figcaption);
+          }
+
+          container.appendChild(figure);
+        } else if (block.type === 'link' && block.url) {
+          const linkP = document.createElement('p');
+          linkP.className = 'instruction-link-wrap';
+
+          const a = document.createElement('a');
+          a.href = block.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'text-link';
+          a.textContent = getLocalized(block, lang) || block.url;
+
+          linkP.appendChild(a);
+          container.appendChild(linkP);
+        }
+      });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('siteLang', lang);
+      document.documentElement.lang = lang;
+
+      document.getElementById('btn-hu').classList.toggle('active', lang === 'hu');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+      renderInstructionPage(lang);
+    }
+
+    setLanguage(currentLang);
+  </script>
+
+</body>
+</html>
