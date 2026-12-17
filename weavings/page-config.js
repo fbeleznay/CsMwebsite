@@ -49,7 +49,7 @@ const PAGE_CONFIG = {
         hu: "Gombok",
         en: "Buttons"
       },
-      count: 7,
+      count: 6,
       description: {
         hu: "...",
         en: "..."
