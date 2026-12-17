@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title id="doc-title">...</title>
+  <link rel="preload" as="image" href="../images/CsMlogo.svg" fetchpriority="high">
+  <link rel="preload" as="image" href="../images/header-bg.jpg" fetchpriority="high">
   <link rel="stylesheet" href="../style.css">
+  <link rel="icon" type="image/svg+xml" href="../images/CsMlogo.svg">
 </head>
 <body>
 
@@ -21,7 +24,7 @@
       </div>
 
       <a href="../index.html" class="logo-card compact-logo-card">
-        <img src="../images/CsMlogo.svg" alt="CsM Logo" class="site-logo">
+        <img src="../images/CsMlogo.svg" alt="CsM Logo" class="site-logo" fetchpriority="high">
       </a>
     </div>
   </header>
@@ -72,9 +75,21 @@
     let activeWorkers = 0;
     const MAX_CONCURRENT_PROBES = 4;
 
+    function pickNextTask() {
+      // If high-priority tasks are waiting and at least 1 worker is free, let high go first
+      if (queues.high.length > 0 && activeWorkers < MAX_CONCURRENT_PROBES) {
+        return queues.high.shift();
+      }
+      // Keep 1 slot open for high-priority tasks when low-priority tasks are running
+      if (queues.high.length > 0 && activeWorkers >= MAX_CONCURRENT_PROBES) {
+        return null;
+      }
+      return queues.normal.shift() || (activeWorkers < MAX_CONCURRENT_PROBES - 1 || queues.normal.length === 0 ? queues.low.shift() : null);
+    }
+
     function runQueue() {
       while (activeWorkers < MAX_CONCURRENT_PROBES) {
-        const nextTask = queues.high.shift() || queues.normal.shift() || queues.low.shift();
+        const nextTask = pickNextTask();
         if (!nextTask) break;
 
         activeWorkers++;
@@ -96,7 +111,11 @@
 
     function enqueueImageCheck(imgPath, priority = 'normal') {
       return new Promise(resolve => {
-        queues[priority].push({ imgPath, resolve });
+        if (priority === 'high') {
+          queues.high.unshift({ imgPath, resolve });
+        } else {
+          queues[priority].push({ imgPath, resolve });
+        }
         runQueue();
       });
     }
@@ -121,7 +140,7 @@
     }
 
     // Stage 2: Load remaining images (<folder>/<folder>-2.jpg, -3.jpg, ...)
-    async function loadAllFolderImages(folderName, priority = 'low') {
+    async function loadAllFolderImages(folderName, priority = 'low', knownCount = null) {
       if (fullImagesCache[folderName]) {
         return fullImagesCache[folderName];
       }
@@ -135,18 +154,37 @@
           }
 
           const found = [firstImg];
-          let index = 2;
-          const maxSafetyLimit = 100;
+          const limit = knownCount && knownCount > 0 ? knownCount : 100;
 
-          while (index <= maxSafetyLimit) {
-            const imgPath = `${folderName}/${folderName}-${index}.jpg`;
+          if (knownCount && knownCount > 1) {
+            // Queue all known remaining indices together for faster high-priority loading
+            const candidates = [];
+            for (let index = 2; index <= limit; index++) {
+              candidates.push(`${folderName}/${folderName}-${index}.jpg`);
+            }
             const activePriority = remainingPromises[folderName]._priority || priority;
-            const exists = await enqueueImageCheck(imgPath, activePriority);
-            if (exists) {
-              found.push(imgPath);
-              index++;
-            } else {
-              break;
+            const results = await Promise.all(
+              candidates.map(path =>
+                enqueueImageCheck(path, activePriority).then(exists => ({ path, exists }))
+              )
+            );
+            for (const item of results) {
+              if (item.exists) {
+                found.push(item.path);
+              }
+            }
+          } else {
+            let index = 2;
+            while (index <= limit) {
+              const imgPath = `${folderName}/${folderName}-${index}.jpg`;
+              const activePriority = remainingPromises[folderName]._priority || priority;
+              const exists = await enqueueImageCheck(imgPath, activePriority);
+              if (exists) {
+                found.push(imgPath);
+                index++;
+              } else {
+                break;
+              }
             }
           }
 
@@ -288,7 +326,6 @@
         wrapper.appendChild(thumbStrip);
       }
 
-      // Allow progressive updates when more images finish loading without rebuilding the whole slideshow
       wrapper.syncImages = function (updatedImages) {
         images = updatedImages;
         counter.textContent = `${currentSlide + 1} / ${Math.max(images.length, expectedCount || 0)}`;
@@ -471,7 +508,7 @@
               if (firstImg) ensureSlideshow([firstImg]);
             });
           }
-          loadAllFolderImages(group.folder, priority).then(images => {
+          loadAllFolderImages(group.folder, priority, expectedCount).then(images => {
             ensureSlideshow(images);
           });
         }
