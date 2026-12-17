@@ -25,7 +25,6 @@ const PAGE_CONFIG = {
         hu: "Táskák és szütyők",
         en: "Handbags"
       },
-      count: 18, // Optional: exact number of images so placeholder thumbnails appear right away
       description: {
         hu: "...",
         en: "..."
