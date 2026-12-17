@@ -49,8 +49,7 @@
     </div>
   </footer>
 
-
-<script src="../config.js"></script>
+  <script src="../config.js"></script>
   <script src="page-config.js"></script>
   <script>
     let currentLang = localStorage.getItem('siteLang') || SITE_CONFIG.defaultLang;
@@ -187,8 +186,7 @@
       }
     });
 
-
-function buildSlideshow(images, groupTitle, expectedCount = null) {
+    function buildSlideshow(images, groupTitle, expectedCount = null) {
       const totalSlots = Math.max(images.length, expectedCount || 0);
       let currentSlide = 0;
       const thumbButtons = [];
@@ -312,8 +310,6 @@ function buildSlideshow(images, groupTitle, expectedCount = null) {
 
       return wrapper;
     }
-
-
 
     function getCollapseLabel(lang, globalText) {
       if (globalText && globalText.collapseBtn) {
@@ -445,17 +441,6 @@ function buildSlideshow(images, groupTitle, expectedCount = null) {
 
         bodyDiv.appendChild(createCollapseButton('collapse-bottom'));
 
-        let renderedSlideCount = 0;
-
-        function updateSlideshow(images) {
-          if (!images || images.length === 0) return;
-          if (images.length <= renderedSlideCount) return;
-          renderedSlideCount = images.length;
-          slideshowSlot.innerHTML = '';
-          slideshowSlot.appendChild(buildSlideshow(images, groupTitle));
-        }
-
-
         const expectedCount = group.count || group.imageCount || null;
         let slideshowEl = null;
         let renderedSlideCount = 0;
@@ -482,7 +467,6 @@ function buildSlideshow(images, groupTitle, expectedCount = null) {
           if (firstImageCache[group.folder]) {
             ensureSlideshow([firstImageCache[group.folder]]);
           } else if (expectedCount && expectedCount > 1) {
-            // Even before -1.jpg finishes, reserve the strip with expectedCount if known
             probeFirstImage(group.folder, priority).then(firstImg => {
               if (firstImg) ensureSlideshow([firstImg]);
             });
@@ -491,9 +475,6 @@ function buildSlideshow(images, groupTitle, expectedCount = null) {
             ensureSlideshow(images);
           });
         }
-
-
-
 
         summaryBtn.addEventListener('click', () => {
           expandedGroups.add(i);
@@ -559,9 +540,6 @@ function buildSlideshow(images, groupTitle, expectedCount = null) {
 
     setLanguage(currentLang);
   </script>
-
-
-
 
 </body>
 </html>
