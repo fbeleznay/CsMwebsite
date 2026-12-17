@@ -37,6 +37,7 @@ const PAGE_CONFIG = {
         hu: "Kitűzők",
         en: "Brouches"
       },
+      count: 7,
       description: {
         hu: "...",
         en: "..."
@@ -48,6 +49,7 @@ const PAGE_CONFIG = {
         hu: "Gombok",
         en: "Buttons"
       },
+      count: 11,
       description: {
         hu: "...",
         en: "..."
@@ -60,6 +62,7 @@ const PAGE_CONFIG = {
         hu: "Kabátok és mellények",
         en: "Coats and vests"
       },
+      count: 13,
       description: {
         hu: "...",
         en: "..."
@@ -72,6 +75,7 @@ const PAGE_CONFIG = {
         hu: "Sálak",
         en: "Scarfs"
       },
+      count: 12,
       description: {
         hu: "...",
         en: "..."
@@ -84,6 +88,7 @@ const PAGE_CONFIG = {
         hu: "Sapkák és fülvédők",
         en: "Hats"
       },
+      count: 17,
       description: {
         hu: "...",
         en: "..."
@@ -96,6 +101,7 @@ const PAGE_CONFIG = {
         hu: "Népviseleti rekonstrukciók",
         en: "Folk clothing reconstructions"
       },
+      count: 3,
       description: {
         hu: "...",
         en: "..."
@@ -108,6 +114,7 @@ const PAGE_CONFIG = {
         hu: "Szakrális textilek",
         en: "Ecclesiastical textiles"
       },
+      count: 3,
       description: {
         hu: "...",
         en: "..."
@@ -120,6 +127,7 @@ const PAGE_CONFIG = {
         hu: "Vegyes szőttesek",
         en: "Mixed weavings"
       },
+      count: 36,
       description: {
         hu: "...",
         en: "..."
