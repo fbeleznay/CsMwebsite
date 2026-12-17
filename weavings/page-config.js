@@ -127,7 +127,7 @@ const PAGE_CONFIG = {
         hu: "Vegyes szőttesek",
         en: "Mixed weavings"
       },
-      count: 36,
+      count: 35,
       description: {
         hu: "...",
         en: "..."
