@@ -25,6 +25,7 @@ const PAGE_CONFIG = {
         hu: "Táskák és szütyők",
         en: "Handbags"
       },
+      count: 18,
       description: {
         hu: "...",
         en: "..."
