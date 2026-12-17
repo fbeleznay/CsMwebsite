@@ -187,9 +187,12 @@
       }
     });
 
-    function buildSlideshow(images, groupTitle) {
+
+function buildSlideshow(images, groupTitle, expectedCount = null) {
+      const totalSlots = Math.max(images.length, expectedCount || 0);
       let currentSlide = 0;
       const thumbButtons = [];
+      const thumbImages = [];
 
       const wrapper = document.createElement('div');
       wrapper.className = 'slideshow';
@@ -201,25 +204,30 @@
       imgEl.className = 'slideshow-image';
       imgEl.src = images[0];
       imgEl.alt = `${groupTitle} - 1`;
-      imgEl.addEventListener('click', () => openLightbox(imgEl.src, imgEl.alt));
+      imgEl.addEventListener('click', () => {
+        if (imgEl.src) openLightbox(imgEl.src, imgEl.alt);
+      });
       stage.appendChild(imgEl);
 
       const counter = document.createElement('div');
       counter.className = 'slide-counter';
-      counter.textContent = `1 / ${images.length}`;
+      counter.textContent = totalSlots > 1 ? `1 / ${totalSlots}` : `1 / ${images.length}`;
 
       function showSlide(newIndex) {
-        currentSlide = (newIndex + images.length) % images.length;
+        if (images.length === 0) return;
+        const maxSelectable = images.length;
+        const targetIdx = ((newIndex % maxSelectable) + maxSelectable) % maxSelectable;
+        currentSlide = targetIdx;
         imgEl.src = images[currentSlide];
         imgEl.alt = `${groupTitle} - ${currentSlide + 1}`;
-        counter.textContent = `${currentSlide + 1} / ${images.length}`;
+        counter.textContent = `${currentSlide + 1} / ${totalSlots || images.length}`;
 
         thumbButtons.forEach((btn, idx) => {
           btn.classList.toggle('active', idx === currentSlide);
         });
       }
 
-      if (images.length > 1) {
+      if (totalSlots > 1) {
         const prevBtn = document.createElement('button');
         prevBtn.type = 'button';
         prevBtn.className = 'slide-btn prev';
@@ -247,34 +255,65 @@
 
       wrapper.appendChild(stage);
 
-      if (images.length > 1) {
+      if (totalSlots > 1) {
         wrapper.appendChild(counter);
 
         const thumbStrip = document.createElement('div');
         thumbStrip.className = 'thumbnail-strip';
 
-        images.forEach((src, idx) => {
+        for (let idx = 0; idx < totalSlots; idx++) {
           const thumbBtn = document.createElement('button');
           thumbBtn.type = 'button';
-          thumbBtn.className = `thumb-btn${idx === 0 ? ' active' : ''}`;
+          const isLoaded = idx < images.length;
+          thumbBtn.className = `thumb-btn${idx === 0 ? ' active' : ''}${isLoaded ? '' : ' is-placeholder'}`;
           thumbBtn.setAttribute('aria-label', `${groupTitle} thumbnail ${idx + 1}`);
+          thumbBtn.disabled = !isLoaded;
 
-          const thumbImg = document.createElement('img');
-          thumbImg.src = src;
-          thumbImg.alt = `${groupTitle} thumbnail ${idx + 1}`;
+          if (isLoaded) {
+            const thumbImg = document.createElement('img');
+            thumbImg.src = images[idx];
+            thumbImg.alt = `${groupTitle} thumbnail ${idx + 1}`;
+            thumbBtn.appendChild(thumbImg);
+            thumbImages[idx] = thumbImg;
+          } else {
+            thumbImages[idx] = null;
+          }
 
-          thumbBtn.appendChild(thumbImg);
-          thumbBtn.addEventListener('click', () => showSlide(idx));
+          thumbBtn.addEventListener('click', () => {
+            if (idx < images.length) showSlide(idx);
+          });
 
           thumbButtons.push(thumbBtn);
           thumbStrip.appendChild(thumbBtn);
-        });
+        }
 
         wrapper.appendChild(thumbStrip);
       }
 
+      // Allow progressive updates when more images finish loading without rebuilding the whole slideshow
+      wrapper.syncImages = function (updatedImages) {
+        images = updatedImages;
+        counter.textContent = `${currentSlide + 1} / ${Math.max(images.length, expectedCount || 0)}`;
+
+        for (let idx = 0; idx < images.length; idx++) {
+          const btn = thumbButtons[idx];
+          if (!btn) continue;
+          btn.disabled = false;
+          btn.classList.remove('is-placeholder');
+          if (!thumbImages[idx]) {
+            const thumbImg = document.createElement('img');
+            thumbImg.src = images[idx];
+            thumbImg.alt = `${groupTitle} thumbnail ${idx + 1}`;
+            btn.appendChild(thumbImg);
+            thumbImages[idx] = thumbImg;
+          }
+        }
+      };
+
       return wrapper;
     }
+
+
 
     function getCollapseLabel(lang, globalText) {
       if (globalText && globalText.collapseBtn) {
@@ -416,19 +455,45 @@
           slideshowSlot.appendChild(buildSlideshow(images, groupTitle));
         }
 
+
+        const expectedCount = group.count || group.imageCount || null;
+        let slideshowEl = null;
+        let renderedSlideCount = 0;
+
+        function ensureSlideshow(initialImages) {
+          if (!initialImages || initialImages.length === 0) return;
+          if (!slideshowEl) {
+            slideshowEl = buildSlideshow(initialImages, groupTitle, expectedCount);
+            slideshowSlot.innerHTML = '';
+            slideshowSlot.appendChild(slideshowEl);
+            renderedSlideCount = initialImages.length;
+          } else if (initialImages.length > renderedSlideCount && typeof slideshowEl.syncImages === 'function') {
+            slideshowEl.syncImages(initialImages);
+            renderedSlideCount = initialImages.length;
+          }
+        }
+
         function loadGroupImages(priority) {
           if (!group.folder) return;
           if (fullImagesCache[group.folder]) {
-            updateSlideshow(fullImagesCache[group.folder]);
+            ensureSlideshow(fullImagesCache[group.folder]);
             return;
           }
-          if (firstImageCache[group.folder] && renderedSlideCount === 0) {
-            updateSlideshow([firstImageCache[group.folder]]);
+          if (firstImageCache[group.folder]) {
+            ensureSlideshow([firstImageCache[group.folder]]);
+          } else if (expectedCount && expectedCount > 1) {
+            // Even before -1.jpg finishes, reserve the strip with expectedCount if known
+            probeFirstImage(group.folder, priority).then(firstImg => {
+              if (firstImg) ensureSlideshow([firstImg]);
+            });
           }
           loadAllFolderImages(group.folder, priority).then(images => {
-            updateSlideshow(images);
+            ensureSlideshow(images);
           });
         }
+
+
+
 
         summaryBtn.addEventListener('click', () => {
           expandedGroups.add(i);
