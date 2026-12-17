@@ -210,7 +210,7 @@
       return lang === 'en' ? '▲ Collapse' : '▲ Összecsukás';
     }
 
-    async function renderPage(lang) {
+async function renderPage(lang) {
       const globalText = SITE_CONFIG.text[lang];
       const pageTitle = PAGE_CONFIG.title[lang] || PAGE_CONFIG.title.hu;
       const collapseLabel = getCollapseLabel(lang, globalText);
@@ -231,25 +231,16 @@
       for (let i = 0; i < PAGE_CONFIG.groups.length; i++) {
         const group = PAGE_CONFIG.groups[i];
         const groupTitle = group.title[lang] || group.title.hu;
-        const images = group.folder ? await detectFolderImages(group.folder) : [];
         const isExpanded = expandedGroups.has(i);
 
         const section = document.createElement('section');
         section.className = `work-group${isExpanded ? ' is-expanded' : ''}`;
 
-        // COLLAPSED SUMMARY HEADER (First-image thumbnail + title)
+        // COLLAPSED SUMMARY HEADER (Appears immediately)
         const summaryBtn = document.createElement('button');
         summaryBtn.type = 'button';
         summaryBtn.className = 'group-summary-btn';
         summaryBtn.setAttribute('aria-expanded', String(isExpanded));
-
-        if (images.length > 0) {
-          const previewImg = document.createElement('img');
-          previewImg.src = images[0];
-          previewImg.alt = `${groupTitle} preview`;
-          previewImg.className = 'group-preview-thumb';
-          summaryBtn.appendChild(previewImg);
-        }
 
         const heading = document.createElement('h2');
         heading.textContent = groupTitle;
@@ -276,16 +267,13 @@
           return btn;
         }
 
-        // Top Collapse button
         bodyDiv.appendChild(createCollapseButton('collapse-top'));
 
-        // Title inside the expanded view
         const expandedHeading = document.createElement('h2');
         expandedHeading.className = 'group-expanded-title';
         expandedHeading.textContent = groupTitle;
         bodyDiv.appendChild(expandedHeading);
 
-        // Optional description
         const descText = group.description ? group.description[lang] : '';
         if (descText && descText.trim() !== '') {
           const p = document.createElement('p');
@@ -294,12 +282,11 @@
           bodyDiv.appendChild(p);
         }
 
-        // Slideshow
-        if (images.length > 0) {
-          bodyDiv.appendChild(buildSlideshow(images, groupTitle));
-        }
+        // Slot where slideshow will be inserted once folder images are detected
+        const slideshowSlot = document.createElement('div');
+        slideshowSlot.className = 'slideshow-slot';
+        bodyDiv.appendChild(slideshowSlot);
 
-        // Optional YouTube video
         if (group.youtubeId && group.youtubeId.trim() !== '') {
           const videoWrapper = document.createElement('div');
           videoWrapper.className = 'video-wrapper';
@@ -316,26 +303,28 @@
           bodyDiv.appendChild(videoWrapper);
         }
 
-        // Optional external link
         if (group.externalLink && group.externalLink.url) {
           const linkWrap = document.createElement('p');
           linkWrap.className = 'group-external-link';
 
           const a = document.createElement('a');
-          a.href = group.externalLink.url;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
+          const url = group.externalLink.url.trim();
+          const isExternal = /^https?:\/\//i.test(url);
+
+          a.href = url;
+          if (isExternal) {
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+          }
           a.className = 'text-link';
-          a.textContent = group.externalLink[lang] || group.externalLink.hu || group.externalLink.url;
+          a.textContent = group.externalLink[lang] || group.externalLink.hu || url;
 
           linkWrap.appendChild(a);
           bodyDiv.appendChild(linkWrap);
         }
 
-        // Bottom Collapse button
         bodyDiv.appendChild(createCollapseButton('collapse-bottom'));
 
-        // Clicking the collapsed summary expands the group
         summaryBtn.addEventListener('click', () => {
           expandedGroups.add(i);
           summaryBtn.style.display = 'none';
@@ -348,7 +337,23 @@
 
         section.appendChild(summaryBtn);
         section.appendChild(bodyDiv);
-        container.appendChild(section);
+        container.appendChild(section); // Appears right away!
+
+        // Detect images in the background for this group without blocking other groups
+        if (group.folder) {
+          detectFolderImages(group.folder).then(images => {
+            if (images.length > 0) {
+              const previewImg = document.createElement('img');
+              previewImg.src = images[0];
+              previewImg.alt = `${groupTitle} preview`;
+              previewImg.className = 'group-preview-thumb';
+              summaryBtn.prepend(previewImg);
+
+              slideshowSlot.innerHTML = '';
+              slideshowSlot.appendChild(buildSlideshow(images, groupTitle));
+            }
+          });
+        }
       }
     }
 
