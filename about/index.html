@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="doc-title">Rólunk – CsM Kézműves Műhely</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- COMPACT SUBPAGE HEADER -->
+  <header class="site-header subpage-header">
+    <div class="header-overlay">
+      <div class="top-bar">
+        <a href="../index.html" id="back-home-link" class="back-link">← Vissza a főoldalra</a>
+        <nav class="lang-switcher" aria-label="Language selection">
+          <button type="button" id="btn-hu" class="lang-btn active" onclick="setLanguage('hu')">HU</button>
+          <span class="lang-divider">|</span>
+          <button type="button" id="btn-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
+        </nav>
+      </div>
+
+      <a href="../index.html" class="logo-card compact-logo-card">
+        <img src="../images/CsMlogo.svg" alt="CsM Logo" class="site-logo">
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <article class="about-full-article">
+      <h1 id="about-full-heading"></h1>
+      
+      <!-- TWO SIDE-BY-SIDE PHOTOS -->
+      <div class="about-photos-pair">
+        <img src="../images/about-1.jpg" alt="First craftsperson in studio" class="about-large-photo">
+<!--        <img src="../images/about-2.jpg" alt="Second craftsperson in studio" class="about-large-photo"> -->
+      </div>
+
+      <div id="about-full-text" class="about-full-text">
+        <!-- Paragraphs injected from config.js -->
+      </div>
+
+      <div class="about-cta">
+        <a href="../contact/index.html" id="write-me-cta" class="button-link"></a>
+      </div>
+    </article>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p id="copyright-text" class="copyright"></p>
+    </div>
+  </footer>
+
+  <script src="../config.js"></script>
+  <script>
+    function setLanguage(lang) {
+      localStorage.setItem('siteLang', lang);
+      document.documentElement.lang = lang;
+
+      document.getElementById('btn-hu').classList.toggle('active', lang === 'hu');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+      const t = SITE_CONFIG.text[lang];
+
+      document.getElementById('doc-title').textContent = t.aboutPageTitle;
+      document.getElementById('back-home-link').textContent = t.backHome;
+      document.getElementById('about-full-heading').textContent = t.aboutFullHeading;
+      document.getElementById('write-me-cta').textContent = t.writeMeLinkText;
+      document.getElementById('copyright-text').textContent = t.copyright;
+
+      const textContainer = document.getElementById('about-full-text');
+      textContainer.innerHTML = '';
+      t.aboutFullParagraphs.forEach(paragraph => {
+        const p = document.createElement('p');
+        p.textContent = paragraph;
+        textContainer.appendChild(p);
+      });
+    }
+
+    const savedLang = localStorage.getItem('siteLang') || SITE_CONFIG.defaultLang;
+    setLanguage(savedLang);
+  </script>
+
+</body>
+</html>

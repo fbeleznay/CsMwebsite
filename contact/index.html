@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="doc-title">Írj nekem – CsM Kézműves Műhely</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- COMPACT SUBPAGE HEADER -->
+  <header class="site-header subpage-header">
+    <div class="header-overlay">
+      <div class="top-bar">
+        <a href="../index.html" id="back-home-link" class="back-link">← Vissza a főoldalra</a>
+        <nav class="lang-switcher" aria-label="Language selection">
+          <button type="button" id="btn-hu" class="lang-btn active" onclick="setLanguage('hu')">HU</button>
+          <span class="lang-divider">|</span>
+          <button type="button" id="btn-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
+        </nav>
+      </div>
+
+      <a href="../index.html" class="logo-card compact-logo-card">
+        <img src="../images/CsMlogo.svg" alt="CsM Logo" class="site-logo">
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <section class="contact-form-section">
+      <h1 id="write-me-heading"></h1>
+      <p id="write-me-intro" class="form-intro"></p>
+
+      <form id="contact-form" class="contact-form">
+        <!-- Email subject line you will see in your inbox -->
+        <input type="hidden" name="_subject" value="Új üzenet a weboldalról (CsM)">
+        <!-- Formspree honeypot field to filter out spam bots -->
+        <input type="text" name="_gotcha" style="display: none;">
+
+        <div class="form-group">
+          <label for="sender-name" id="label-name"></label>
+          <input type="text" id="sender-name" name="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="sender-email" id="label-email"></label>
+          <input type="email" id="sender-email" name="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="sender-message" id="label-message"></label>
+          <textarea id="sender-message" name="message" rows="6" required></textarea>
+        </div>
+
+        <button type="submit" id="submit-btn" class="submit-btn"></button>
+        <p id="form-status" class="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p id="copyright-text" class="copyright"></p>
+    </div>
+  </footer>
+
+  <script src="../config.js"></script>
+  <script>
+    let currentLang = localStorage.getItem('siteLang') || SITE_CONFIG.defaultLang;
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('siteLang', lang);
+      document.documentElement.lang = lang;
+
+      document.getElementById('btn-hu').classList.toggle('active', lang === 'hu');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+      const t = SITE_CONFIG.text[lang];
+
+      document.getElementById('doc-title').textContent = t.contactPageTitle;
+      document.getElementById('back-home-link').textContent = t.backHome;
+      document.getElementById('write-me-heading').textContent = t.writeMeHeading;
+      document.getElementById('write-me-intro').textContent = t.writeMeIntro;
+
+      document.getElementById('label-name').textContent = t.formNameLabel;
+      document.getElementById('sender-name').placeholder = t.formNamePlaceholder;
+      document.getElementById('label-email').textContent = t.formEmailLabel;
+      document.getElementById('sender-email').placeholder = t.formEmailPlaceholder;
+      document.getElementById('label-message').textContent = t.formMessageLabel;
+      document.getElementById('sender-message').placeholder = t.formMessagePlaceholder;
+      document.getElementById('submit-btn').textContent = t.formSubmitBtn;
+      document.getElementById('copyright-text').textContent = t.copyright;
+    }
+
+    setLanguage(currentLang);
+
+    // Handle Formspree Submission via AJAX so the visitor stays on the page
+    const form = document.getElementById('contact-form');
+    const statusEl = document.getElementById('form-status');
+    const submitBtn = document.getElementById('submit-btn');
+
+    // Paste your Formspree endpoint URL below:
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/maejenae';
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const t = SITE_CONFIG.text[currentLang];
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = t.formSending;
+      statusEl.textContent = '';
+      statusEl.className = 'form-status';
+
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json'
+          },
+          body: formData
+        });
+
+        if (response.ok) {
+          statusEl.textContent = t.formSuccess;
+          statusEl.classList.add('success');
+          form.reset();
+        } else {
+          statusEl.textContent = t.formError;
+          statusEl.classList.add('error');
+        }
+      } catch (error) {
+        statusEl.textContent = t.formError;
+        statusEl.classList.add('error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = t.formSubmitBtn;
+      }
+    });
+  </script>
+
+</body>
+</html>

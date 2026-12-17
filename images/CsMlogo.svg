@@ -1,0 +1,990 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="no"?>
+
+<svg 
+     version="1.1"
+     baseProfile="full"
+     xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     xmlns:ev="http://www.w3.org/2001/xml-events"
+     width="3.025085461489155cm"
+     height="2.587346996777546cm"
+     viewBox="0 0 383 329"
+     >
+<title>
+
+</title>
+<g stroke-linejoin="miter" stroke-dashoffset="0.0000" stroke-dasharray="none" stroke-width="1.0000" stroke-miterlimit="10.000" stroke-linecap="square">
+<clipPath id="clip46bf6d8b-4ea6-418a-9f33-e8cbf6f8d2ba">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip1)">
+<g fill-opacity="1.0000" fill-rule="nonzero" stroke="none" fill="#ffffff">
+  <path d="M 0.0000 0.0000 L 387.00 0.0000 L 387.00 331.00 L 0.0000 331.00 L 0.0000 0.0000 z"/>
+</g> <!-- drawing style -->
+</g> <!-- clip1 -->
+<g id="misc">
+</g><!-- misc -->
+<g id="layer0">
+<clipPath id="clip4d7932e9-6913-4dc5-a685-44df9ec24b09">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip2)">
+<g fill-opacity="1.0000" fill-rule="evenodd" stroke="none" fill="#000000">
+  <path d="M 166.88 323.01 L 164.29 45.626 L 175.49 6.1693 L 220.19 264.25 L 176.88 112.07 z"/>
+<title>Pentagon poly1</title>
+<desc>Pentagon poly1: Polygon C, D, E, F, G</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip2 -->
+<clipPath id="clip63b8c3ca-2896-443f-9e27-e60f02c3b6b1">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip3)">
+<g fill-opacity="1.0000" fill-rule="evenodd" stroke="none" fill="#000000">
+  <path d="M 234.98 169.57 L 241.91 156.68 L 247.43 284.12 L 232.31 299.25 z"/>
+<title>Quadrilateral q1</title>
+<desc>Quadrilateral q1: Polygon H, I, J, K</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip3 -->
+<clipPath id="clip9328f62d-f5fb-413e-9156-7298b831198a">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip4)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 166.88 323.01 L 164.29 45.626"/>
+<title>Segment c</title>
+<desc>Segment c: Segment C, D</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip4 -->
+<clipPath id="clipefdbd6d0-0eb2-4fe9-85bc-1e9a0ea1735c">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip5)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 164.29 45.626 L 175.49 6.1693"/>
+<title>Segment d</title>
+<desc>Segment d: Segment D, E</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip5 -->
+<clipPath id="clipb74c0351-7c5b-4c52-bd13-571bc6000528">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip6)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 175.49 6.1693 L 220.19 264.25"/>
+<title>Segment e</title>
+<desc>Segment e: Segment E, F</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip6 -->
+<clipPath id="clipbbffa9d6-3df6-429d-889e-0323d91c071c">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip7)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 220.19 264.25 L 176.88 112.07"/>
+<title>Segment f</title>
+<desc>Segment f: Segment F, G</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip7 -->
+<clipPath id="clip7d780756-d57b-4842-9e5d-46f48a1eef91">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip8)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 176.88 112.07 L 166.88 323.01"/>
+<title>Segment g</title>
+<desc>Segment g: Segment G, C</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip8 -->
+<clipPath id="clipd5b6a9c0-35ae-461d-97dd-64b7d19d3c75">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip9)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 234.98 169.57 L 241.91 156.68"/>
+<title>Segment h</title>
+<desc>Segment h: Segment H, I</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip9 -->
+<clipPath id="clipaac6050a-bf21-454f-919f-ff27106a172a">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip10)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 241.91 156.68 L 247.43 284.12"/>
+<title>Segment i</title>
+<desc>Segment i: Segment I, J</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip10 -->
+<clipPath id="clipf2aea369-8bcc-4255-8354-443306e9cec6">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip11)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 247.43 284.12 L 232.31 299.25"/>
+<title>Segment j</title>
+<desc>Segment j: Segment J, K</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip11 -->
+<clipPath id="clipe6ce7fef-89a5-45b2-8a06-777857059dc4">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip12)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 232.31 299.25 L 234.98 169.57"/>
+<title>Segment k</title>
+<desc>Segment k: Segment K, H</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip12 -->
+<clipPath id="clip7a320f93-3b15-4525-9bd5-d00b26e6b9c2">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip13)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 37.272 193.56 L 7.8309 223.00"/>
+<title>Segment q_2</title>
+<desc>Segment q_2: Segment D_2, M</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip13 -->
+<clipPath id="clipd0da9f01-bbfe-4e55-8ca7-c64b47965c8d">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip14)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 54.985 186.70 L 11.119 230.57"/>
+<title>Segment r_2</title>
+<desc>Segment r_2: Segment E_2, N</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip14 -->
+<clipPath id="clip78975251-fce0-4411-ad3b-d62399a07c67">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip15)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 71.009 181.53 L 16.380 236.16"/>
+<title>Segment s_2</title>
+<desc>Segment s_2: Segment F_2, O</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip15 -->
+<clipPath id="clipf63f3751-1e24-4c41-a7c5-a4eba46d65cd">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip16)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 84.607 179.77 L 23.615 240.76"/>
+<title>Segment t_2</title>
+<desc>Segment t_2: Segment G_2, P</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip16 -->
+<clipPath id="clip25cee377-7410-4de2-bca0-b9e890fb997f">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip17)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 98.666 177.55 L 31.835 244.38"/>
+<title>Segment a_2</title>
+<desc>Segment a_2: Segment H_2, Q</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip17 -->
+<clipPath id="clipd9ea74a5-a2a3-4049-ab16-ee2075d868cf">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip18)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 110.85 176.21 L 40.714 246.35"/>
+<title>Segment b_2</title>
+<desc>Segment b_2: Segment I_2, R</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip18 -->
+<clipPath id="clipaeac08af-4dbc-460f-be9b-686a8c4d004f">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip19)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 75.796 221.94 L 50.450 247.29"/>
+<title>Segment c_2</title>
+<desc>Segment c_2: Segment J_2, S</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip19 -->
+<clipPath id="clip06469a16-3064-4fd6-aa5d-94516ca2fe6e">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip20)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 122.94 174.79 L 103.90 193.84"/>
+<title>Segment d_2</title>
+<desc>Segment d_2: Segment K_2, L_2</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip20 -->
+<clipPath id="clip916bb433-f4a0-4100-b15a-43cd9b6bc054">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip21)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 78.096 231.01 L 60.280 248.82"/>
+<title>Segment e_2</title>
+<desc>Segment e_2: Segment M_2, T</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip21 -->
+<clipPath id="clip32fe5736-39b7-4193-974a-f6bf2552eadc">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip22)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 84.701 235.46 L 70.110 250.05"/>
+<title>Segment f_3</title>
+<desc>Segment f_3: Segment N_2, U</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip22 -->
+<clipPath id="clip91837e83-9bf9-4ce1-b543-12d9f7515ce2">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip23)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 92.534 238.99 L 80.861 250.67"/>
+<title>Segment g_3</title>
+<desc>Segment g_3: Segment O_2, V</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip23 -->
+<clipPath id="clip9965abdf-515a-42a5-aca3-aeb9ca5cce01">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip24)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 103.18 240.11 L 91.682 251.61"/>
+<title>Segment h_3</title>
+<desc>Segment h_3: Segment P_2, W</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip24 -->
+<clipPath id="clipc4fe2dc5-0b28-4e15-8eb0-6d70bcfd0d78">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip25)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 114.46 240.34 L 103.52 251.28"/>
+<title>Segment i_3</title>
+<desc>Segment i_3: Segment Q_2, Z</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip25 -->
+<clipPath id="clip49ad24ae-cdcc-4790-a020-cce6487ab1bc">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip26)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 126.66 239.33 L 115.03 250.95"/>
+<title>Segment j_3</title>
+<desc>Segment j_3: Segment R_2, A_1</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip26 -->
+<clipPath id="clipe33afdb9-a3f4-4a3e-9ade-3e4d1547555c">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip27)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 134.16 174.95 L 120.95 188.15"/>
+<title>Segment k_3</title>
+<desc>Segment k_3: Segment S_2, T_2</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip27 -->
+<clipPath id="clipcc7c1627-aaaf-4390-be33-99452f2b1848">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip28)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 146.44 173.72 L 135.69 184.47"/>
+<title>Segment l_3</title>
+<desc>Segment l_3: Segment U_2, V_2</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip28 -->
+<clipPath id="clipdfd6f3d0-1a78-4708-8453-e4942955b106">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip29)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 157.50 174.02 L 149.52 182.01"/>
+<title>Segment m_3</title>
+<desc>Segment m_3: Segment W_2, Z_2</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip29 -->
+<clipPath id="clipc05c2bb9-40d1-43d7-a67e-165b82882e18">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip30)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 161.54 181.75 L 165.52 177.77"/>
+<title>Segment n_3</title>
+<desc>Segment n_3: Segment A_3, B_3</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip30 -->
+<clipPath id="clipc15bc0cc-79d2-41c9-9717-0242f767240c">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip31)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 173.60 181.20 L 180.97 173.83"/>
+<title>Segment p_3</title>
+<desc>Segment p_3: Segment C_3, D_3</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip31 -->
+<clipPath id="clip4688757b-fc81-4411-828d-6e1697437e03">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip32)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 162.60 203.38 L 156.45 209.53"/>
+<title>Segment q_3</title>
+<desc>Segment q_3: Segment E_3, F_3</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip32 -->
+<clipPath id="clipa620a1f9-1506-4240-a38a-f6ad9500ad34">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip33)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 165.83 211.00 L 127.19 249.64"/>
+<title>Segment r_3</title>
+<desc>Segment r_3: Segment G_3, B_1</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip33 -->
+<clipPath id="clip902f429b-5cc7-43fe-99a5-85682694b887">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip34)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 165.93 221.75 L 140.68 247.01"/>
+<title>Segment s_3</title>
+<desc>Segment s_3: Segment H_3, C_1</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip34 -->
+<clipPath id="clip791029e8-a7df-4331-bb82-3e0eb17b1abe">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip35)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 166.03 232.50 L 153.50 245.03"/>
+<title>Segment t_3</title>
+<desc>Segment t_3: Segment I_3, D_1</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip35 -->
+<clipPath id="clip61345de5-b3ae-470f-bad2-b6047f7ec40f">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip36)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 171.97 215.72 L 181.59 206.10"/>
+<title>Segment a_3</title>
+<desc>Segment a_3: Segment J_3, K_3</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip36 -->
+<clipPath id="clip87d9658e-2295-44c2-ac44-9f7e39b83e2a">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip37)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 171.43 227.11 L 188.24 210.29"/>
+<title>Segment b_3</title>
+<desc>Segment b_3: Segment L_3, M_3</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip37 -->
+<clipPath id="clipd3f1ef64-5f1d-46df-b870-ffcc9e407dc7">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip38)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 170.87 238.86 L 193.65 216.08"/>
+<title>Segment c_3</title>
+<desc>Segment c_3: Segment E_1, N_3</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip38 -->
+<clipPath id="clip211b79e5-2e7a-4d4a-8925-0149bd1d71b7">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip39)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 196.88 212.85 L 203.64 206.09"/>
+<title>Segment d_3</title>
+<desc>Segment d_3: Segment O_3, P_3</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip39 -->
+<clipPath id="clipba50ab82-3d85-4a35-937b-58ef12fcc6f1">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip40)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 209.16 200.57 L 211.78 197.96"/>
+<title>Segment e_3</title>
+<desc>Segment e_3: Segment Q_3, R_3</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip40 -->
+<clipPath id="clip1ce42aca-57c8-4cf5-a0b9-3934166c0291">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip41)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 190.55 175.43 L 185.33 180.65"/>
+<title>Segment f_4</title>
+<desc>Segment f_4: Segment T_3, S_3</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip41 -->
+<clipPath id="clipd80689d9-74d8-43f4-800b-907d1271587c">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip42)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 205.91 181.78 L 211.85 175.84"/>
+<title>Segment g_4</title>
+<desc>Segment g_4: Segment U_3, V_3</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip42 -->
+<clipPath id="clipfe7eda61-f9b8-4d14-b713-bf22d538d77f">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip43)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 217.42 181.11 L 221.57 176.96"/>
+<title>Segment h_4</title>
+<desc>Segment h_4: Segment W_3, Z_3</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip43 -->
+<clipPath id="clipcd9fb34b-cfa6-40f2-b4d8-5f9a336624c3">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip44)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 228.98 180.75 L 233.13 176.61"/>
+<title>Segment i_4</title>
+<desc>Segment i_4: Segment A_4, B_4</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip44 -->
+<clipPath id="clipc5d48cbc-3e53-41a4-a762-268fcc045d18">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip45)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 184.41 236.16 L 194.04 226.53"/>
+<title>Segment j_4</title>
+<desc>Segment j_4: Segment F_1, C_4</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip45 -->
+<clipPath id="clip6620ae7d-fc52-4a50-8de4-c2c2cc2558f8">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip46)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 197.41 223.15 L 206.04 214.53"/>
+<title>Segment k_4</title>
+<desc>Segment k_4: Segment D_4, E_4</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip46 -->
+<clipPath id="clip4eba9da9-0fe6-466a-85e2-8443390300d5">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip47)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 210.76 209.81 L 230.90 189.67"/>
+<title>Segment l_4</title>
+<desc>Segment l_4: Segment F_4, G_4</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip47 -->
+<clipPath id="clipd0b52816-5044-4afd-9869-be301ca6c5ae">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip48)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 243.27 188.15 L 245.69 185.73"/>
+<title>Segment m_4</title>
+<desc>Segment m_4: Segment H_4, I_4</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip48 -->
+<clipPath id="clipe4878881-4c05-40ec-a5a4-d743c32b5305">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip49)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 251.53 179.89 L 249.22 182.19"/>
+<title>Segment n_4</title>
+<desc>Segment n_4: Segment J_4, K_4</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip49 -->
+<clipPath id="clipc20bd1f2-52af-44e6-b49d-f6ac81878c67">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip50)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 202.17 229.25 L 208.44 222.97"/>
+<title>Segment p_4</title>
+<desc>Segment p_4: Segment G_1, L_4</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip50 -->
+<clipPath id="clipd920fad8-ffb6-4540-a254-5d6c027040e8">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip51)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 212.36 219.05 L 234.42 197.00"/>
+<title>Segment q_4</title>
+<desc>Segment q_4: Segment M_4, N_4</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip51 -->
+<clipPath id="clip8ed51ed2-637d-4388-8fe3-6b55e76bbc3a">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip52)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 213.97 228.34 L 234.19 208.13"/>
+<title>Segment r_4</title>
+<desc>Segment r_4: Segment H_1, O_4</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip52 -->
+<clipPath id="clipabfac24c-bc04-48db-9ff5-fcf1e0ab30c7">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip53)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 249.91 192.40 L 256.69 185.63"/>
+<title>Segment s_4</title>
+<desc>Segment s_4: Segment P_4, Q_4</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip53 -->
+<clipPath id="clip968134fd-0e7f-4dda-971f-b4a29efc7447">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip54)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 259.18 183.14 L 261.61 180.70"/>
+<title>Segment t_4</title>
+<desc>Segment t_4: Segment R_4, S_4</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip54 -->
+<clipPath id="clip9a0e615e-426a-4ef6-bbb0-2e1e8c1a72cd">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip55)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 271.82 181.63 L 266.78 186.67"/>
+<title>Segment a_4</title>
+<desc>Segment a_4: Segment T_4, U_4</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip55 -->
+<clipPath id="clipa3d1db4b-8737-4f43-bd23-2b1e6e7fa790">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip56)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 280.17 184.69 L 283.00 181.86"/>
+<title>Segment b_4</title>
+<desc>Segment b_4: Segment V_4, W_4</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip56 -->
+<clipPath id="clip8b844482-314c-4f35-b6bf-a8b56028f571">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip57)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 218.61 234.84 L 233.95 219.50"/>
+<title>Segment c_4</title>
+<desc>Segment c_4: Segment I_1, Z_4</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip57 -->
+<clipPath id="clip2f4f16d9-793c-4a47-8242-e411a43dbfb4">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip58)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 228.71 236.14 L 233.71 231.15"/>
+<title>Segment d_4</title>
+<desc>Segment d_4: Segment J_1, A_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip58 -->
+<clipPath id="clipd382dc38-376b-4b34-97cb-243b6cd6adb8">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip59)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 245.08 229.83 L 249.44 225.47"/>
+<title>Segment e_4</title>
+<desc>Segment e_4: Segment K_1, B_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip59 -->
+<clipPath id="clip9a61201a-a85a-417a-a6ce-1ce548dadec9">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip60)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 248.53 238.46 L 258.81 228.18"/>
+<title>Segment f_5</title>
+<desc>Segment f_5: Segment L_1, C_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip60 -->
+<clipPath id="clipe571f74e-beb8-4161-93aa-0e4a94c5e941">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip61)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 258.40 239.77 L 268.53 229.64"/>
+<title>Segment g_5</title>
+<desc>Segment g_5: Segment M_1, D_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip61 -->
+<clipPath id="clipa7d6b60e-f70f-4e3a-8393-c9ff56207ce6">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip62)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 269.58 239.77 L 278.99 230.36"/>
+<title>Segment h_5</title>
+<desc>Segment h_5: Segment N_1, E_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip62 -->
+<clipPath id="clip77f47dcc-b154-43c8-84b2-67e327b65c3d">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip63)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 279.77 240.10 L 289.74 230.13"/>
+<title>Segment i_5</title>
+<desc>Segment i_5: Segment O_1, F_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip63 -->
+<clipPath id="clip25dfccc3-ce21-47fd-aa57-a33df7ff2040">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip64)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 289.63 241.42 L 301.28 229.77"/>
+<title>Segment j_5</title>
+<desc>Segment j_5: Segment P_1, G_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip64 -->
+<clipPath id="clip8e3314f5-7474-4490-96c7-9231b989e674">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip65)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 297.86 244.38 L 311.29 230.94"/>
+<title>Segment k_5</title>
+<desc>Segment k_5: Segment Q_1, H_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip65 -->
+<clipPath id="clipc8c4013d-7635-44cc-83ed-55e190ed60ad">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip66)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 304.76 247.99 L 321.08 231.68"/>
+<title>Segment l_5</title>
+<desc>Segment l_5: Segment R_1, I_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip66 -->
+<clipPath id="clipfcc50714-f5e7-4b81-a4a6-043a1ddf8fff">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip67)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 311.01 253.25 L 331.19 233.07"/>
+<title>Segment m_5</title>
+<desc>Segment m_5: Segment S_1, J_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip67 -->
+<clipPath id="clip3865719f-d3fb-4244-9a11-02b26ab97196">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip68)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 315.85 259.27 L 340.02 235.10"/>
+<title>Segment n_5</title>
+<desc>Segment n_5: Segment T_1, K_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip68 -->
+<clipPath id="clip5394cbdb-8cb3-4481-b9a2-74e9734c7498">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip69)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 378.09 274.63 L 360.36 292.36"/>
+<title>Segment p_5</title>
+<desc>Segment p_5: Segment C_2, L_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip69 -->
+<clipPath id="clip169129ad-81cc-4f3f-be32-e0c3956fb52c">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip70)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 377.76 264.11 L 342.64 299.22"/>
+<title>Segment q_5</title>
+<desc>Segment q_5: Segment B_2, M_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip70 -->
+<clipPath id="clipe05ee189-b389-4af8-b93f-aee7beac3cbc">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip71)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 374.47 255.89 L 327.83 302.53"/>
+<title>Segment r_5</title>
+<desc>Segment r_5: Segment A_2, N_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip71 -->
+<clipPath id="clip85ec0a77-8232-421f-9ae4-a5b9a78fbab8">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip72)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 368.88 250.30 L 315.39 303.79"/>
+<title>Segment s_5</title>
+<desc>Segment s_5: Segment Z_1, O_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip72 -->
+<clipPath id="clip875706ad-5551-46cb-bfd7-df682d6af9fe">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip73)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 363.29 245.03 L 304.41 303.91"/>
+<title>Segment t_5</title>
+<desc>Segment t_5: Segment W_1, P_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip73 -->
+<clipPath id="clipfc53b472-5fc6-45e3-a203-87b64a816364">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip74)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 356.10 241.45 L 293.30 304.24"/>
+<title>Segment a_5</title>
+<desc>Segment a_5: Segment V_1, Q_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip74 -->
+<clipPath id="clip8825b7a0-29b5-499a-a75d-6b119591b8b9">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip75)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 348.65 238.30 L 282.63 304.33"/>
+<title>Segment b_5</title>
+<desc>Segment b_5: Segment U_1, R_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip75 -->
+<clipPath id="clip06073212-eb84-4b00-a15b-f46ba6959786">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip76)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 289.74 285.39 L 271.90 303.22"/>
+<title>Segment c_5</title>
+<desc>Segment c_5: Segment S_5, T_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip76 -->
+<clipPath id="clip430b8d5f-550e-4744-a9ef-9420ded3c86f">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip77)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 276.43 287.83 L 261.60 302.66"/>
+<title>Segment d_5</title>
+<desc>Segment d_5: Segment U_5, V_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip77 -->
+<clipPath id="clip59ed7fa0-acc7-4db3-bc2c-8bacbb9f66fc">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip78)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 264.11 288.64 L 251.60 301.16"/>
+<title>Segment e_5</title>
+<desc>Segment e_5: Segment W_5, Z_5</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip78 -->
+<clipPath id="clipea1db720-fc38-4060-b290-36eb45bd0d3b">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip79)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 253.13 289.10 L 241.52 300.71"/>
+<title>Segment f_6</title>
+<desc>Segment f_6: Segment A_6, B_6</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip79 -->
+<clipPath id="clip6d092615-3e1e-4aa3-a9be-1fe2cd8e21e4">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip80)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 231.64 288.23 L 222.64 297.23"/>
+<title>Segment g_6</title>
+<desc>Segment g_6: Segment C_6, D_6</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip80 -->
+<clipPath id="clip95d71706-9812-4da6-ad18-96bf81b8f8f7">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip81)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 222.25 287.10 L 214.15 295.20"/>
+<title>Segment h_6</title>
+<desc>Segment h_6: Segment E_6, F_6</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip81 -->
+<clipPath id="clip9a7b09e3-4c05-4046-8b46-1b3a8089e783">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip82)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 211.85 286.32 L 205.11 293.06"/>
+<title>Segment i_6</title>
+<desc>Segment i_6: Segment G_6, H_6</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip82 -->
+<clipPath id="clipa09f4602-19e2-4fc1-bb12-beef3c10c559">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip83)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 201.61 285.38 L 196.23 290.76"/>
+<title>Segment j_6</title>
+<desc>Segment j_6: Segment I_6, J_6</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip83 -->
+<clipPath id="clipefb6c2f8-3eb3-447d-b2b1-a9967cf72efb">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip84)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 190.87 284.04 L 186.51 288.40"/>
+<title>Segment k_6</title>
+<desc>Segment k_6: Segment K_6, L_6</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip84 -->
+<clipPath id="clipacca1b97-8529-49b6-9b63-c891edd80593">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip85)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 178.26 286.60 L 181.37 283.48"/>
+<title>Segment l_6</title>
+<desc>Segment l_6: Segment M_6, N_6</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip85 -->
+<clipPath id="clipb05e76b6-25bf-46ba-a982-e96870336c03">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip86)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 161.04 281.27 L 163.42 278.90"/>
+<title>Segment m_6</title>
+<desc>Segment m_6: Segment O_6, P_6</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip86 -->
+<clipPath id="clipfefcc72b-5285-46a3-98de-a7c7d321dce3">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip87)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 152.48 278.94 L 154.29 277.13"/>
+<title>Segment n_6</title>
+<desc>Segment n_6: Segment Q_6, R_6</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip87 -->
+<clipPath id="clip86016050-99b5-41ce-b794-37b416c01544">
+  <path d="M 0.0000 0.0000 L 0.0000 331.00 L 387.00 331.00 L 387.00 0.0000 z"/>
+</clipPath>
+<g clip-path="url(#clip88)">
+<g stroke-linejoin="round" stroke-width="2.5000" stroke-linecap="round" fill="none" stroke-opacity="1.0000" stroke="#000000">
+  <path d="M 169.78 283.67 L 172.44 281.01"/>
+<title>Segment p_6</title>
+<desc>Segment p_6: Segment S_6, T_6</desc>
+
+</g> <!-- drawing style -->
+</g> <!-- clip88 -->
+</g><!-- layer0 -->
+<defs>
+
+</defs> <!-- font definitions -->
+</g> <!-- default stroke -->
+</svg> <!-- bounding box -->

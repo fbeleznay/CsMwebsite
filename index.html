@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="doc-title">CsM Kézműves Műhely</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER WITH TEXTILE BACKGROUND & LOGO -->
+  <header class="site-header">
+    <div class="header-overlay">
+      <nav class="lang-switcher" aria-label="Language selection">
+        <button type="button" id="btn-hu" class="lang-btn active" onclick="setLanguage('hu')">HU</button>
+        <span class="lang-divider">|</span>
+        <button type="button" id="btn-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
+      </nav>
+
+      <div class="logo-card">
+        <img src="images/CsMlogo.svg" alt="CsM Logo" class="site-logo">
+        <p id="site-tagline" class="tagline"></p>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <!-- INTRODUCTION & TWO HEADSHOTS -->
+    <section class="intro-section">
+      <div class="headshots-group">
+        <img src="images/headshot-1.jpg" alt="First craftsperson portrait" class="headshot">
+        <img src="images/headshot-2.jpg" alt="Second craftsperson portrait" class="headshot">
+      </div>
+      <div class="intro-text">
+        <h1 id="about-heading"></h1>
+        <p id="about-bio"></p>
+        <a href="about/index.html" id="read-more-about" class="text-link"></a>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- DYNAMIC SUBPAGE LINKS (Generated from config.js) -->
+    <section class="categories-section">
+      <h2 id="categories-heading"></h2>
+      <div id="category-grid" class="category-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- CONTACT FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <h2 id="contact-heading"></h2>
+      <p class="footer-cta">
+        <a href="contact/index.html" id="write-me-link" class="button-link"></a>
+      </p>
+      <ul class="contact-list">
+        <li><strong id="email-label"></strong> <a href="mailto:mcsokmei@yahoo.com">mcsokmei@yahoo.com</a></li>
+        <li><strong id="phone-label"></strong> <a href="tel:+36705420521">+36 70 5420521</a></li>
+        <li><strong id="location-label"></strong> <span id="location-value"></span></li>
+      </ul>
+      <p id="copyright-text" class="copyright"></p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script>
+    function setLanguage(lang) {
+      localStorage.setItem('siteLang', lang);
+      document.documentElement.lang = lang;
+
+      document.getElementById('btn-hu').classList.toggle('active', lang === 'hu');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+      const t = SITE_CONFIG.text[lang];
+
+      document.getElementById('doc-title').textContent = t.pageTitle;
+      document.getElementById('site-tagline').textContent = t.tagline;
+      document.getElementById('about-heading').textContent = t.aboutHeading;
+      document.getElementById('about-bio').textContent = t.aboutBio;
+      document.getElementById('read-more-about').textContent = t.readMoreAbout;
+      document.getElementById('categories-heading').textContent = t.categoriesHeading;
+      document.getElementById('contact-heading').textContent = t.contactHeading;
+      document.getElementById('write-me-link').textContent = t.writeMeLinkText;
+      document.getElementById('email-label').textContent = t.emailLabel;
+      document.getElementById('phone-label').textContent = t.phoneLabel;
+      document.getElementById('location-label').textContent = t.locationLabel;
+      document.getElementById('location-value').textContent = t.locationValue;
+      document.getElementById('copyright-text').textContent = t.copyright;
+
+      const grid = document.getElementById('category-grid');
+      grid.innerHTML = '';
+
+      SITE_CONFIG.subpages.forEach(item => {
+        const link = document.createElement('a');
+        link.href = `${item.folder}/index.html`;
+        link.className = 'category-card';
+        link.textContent = item[lang];
+        grid.appendChild(link);
+      });
+    }
+
+    const savedLang = localStorage.getItem('siteLang') || SITE_CONFIG.defaultLang;
+    setLanguage(savedLang);
+  </script>
+
+</body>
+</html>
