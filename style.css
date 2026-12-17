@@ -35,23 +35,28 @@ body {
 
 /* --- HEADER --- */
 .site-header {
-  background-image: url('images/header-bg.jpg');
-  background-size: cover;
-  background-position: center;
-  border-bottom: 1px solid var(--border-color);
   position: relative;
+  overflow: hidden;
+  background-color: var(--bg-dark, #2b2623);
 }
 
 .header-overlay {
-  background: rgba(250, 249, 246, 0.25);
-  padding: 20px 24px 48px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  position: relative;
+  z-index: 1;
 }
 
 .subpage-header .header-overlay {
   padding-bottom: 32px;
+}
+
+.header-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .top-bar {
@@ -744,11 +749,6 @@ main.container {
   font-size: 0.95rem;
   color: var(--text-primary);
   max-width: 720px;
-}
-
-.thumb-btn.is-placeholder {
-  background-color: var(--bg-subtle, #EFECE6);
-  opacity: 0.65;
 }
 
 /* --- FOOTER --- */
