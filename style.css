@@ -746,6 +746,11 @@ main.container {
   max-width: 720px;
 }
 
+.thumb-btn.is-placeholder {
+  background-color: var(--bg-subtle, #EFECE6);
+  opacity: 0.65;
+}
+
 /* --- FOOTER --- */
 .site-footer {
   background-color: var(--bg-subtle);
