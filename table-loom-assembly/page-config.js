@@ -8,8 +8,8 @@ const INSTRUCTION_CONFIG = {
   },
 
   title: {
-    hu: "...",
-    en: "..."
+    hu: "Asztali szövőszék",
+    en: "DIY table loom"
   },
 
   intro: {
