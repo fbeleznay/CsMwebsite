@@ -757,5 +757,16 @@ main.container {
 
 /* --- FOOTER --- */
 .site-footer {
-  background-color: var(--bg-subtle);
-  border-top
+  background-color: var(--bg-subtle, #f4f1ea);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  color: var(--text-muted, #555);
+  padding: 24px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.site-footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
