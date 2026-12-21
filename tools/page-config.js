@@ -25,6 +25,7 @@ const PAGE_CONFIG = {
         hu: "Szürkebegy (16 nyüstös)",
         en: "Szürkebegy (16 shafts)"
       },
+      count: 13,
       description: {
         hu: "...",
         en: "..."
@@ -42,6 +43,7 @@ const PAGE_CONFIG = {
         hu: "...",
         en: "..."
       },
+      count: 2,
       externalLink: {
         url: "../table-loom-assembly/index.html",
         hu: "Bővebben az összerakásról →",
@@ -54,6 +56,7 @@ const PAGE_CONFIG = {
         hu: "Szövőszék kirakós",
         en: "Loom puzzle"
       },
+      count: 16,
       description: {
         hu: "...",
         en: "..."
@@ -65,6 +68,7 @@ const PAGE_CONFIG = {
         hu: "Szalagszövő",
         en: "Inkle loom"
       },
+      count: 4,
       description: {
         hu: "...",
         en: "..."
@@ -76,6 +80,7 @@ const PAGE_CONFIG = {
         hu: "Sodringoló",
         en: "Braiding machine"
       },
+      count: 7,
       description: {
         hu: "...",
         en: "..."
@@ -88,6 +93,7 @@ const PAGE_CONFIG = {
         hu: "Lego sodringoló",
         en: "Lego braiding machine"
       },
+      count: 2,
       description: {
         hu: "...",
         en: "..."
@@ -100,6 +106,7 @@ const PAGE_CONFIG = {
         hu: "Akril sodringoló",
         en: "Acril braiding machine"
       },
+      count: 4,
       description: {
         hu: "...",
         en: "..."
