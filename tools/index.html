@@ -3,6 +3,588 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="doc-title">...</title>
+  <link rel="preload" as="image" href="../images/CsMlogo.svg" fetchpriority="high">
+  <link rel="preload" as="image" href="../images/header-bg.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" type="image/svg+xml" href="../images/CsMlogo.svg">
+</head>
+<body>
+
+  <!-- COMPACT SUBPAGE HEADER -->
+<header class="site-header subpage-header">
+    <img src="../images/header-bg.jpg" alt="" class="header-bg-img" fetchpriority="high">
+    <div class="header-overlay">
+      <div class="top-bar">
+        <a href="../index.html" id="back-home-link" class="back-link">← Vissza a főoldalra</a>
+        <nav class="lang-switcher" aria-label="Language selection">
+          <button type="button" id="btn-hu" class="lang-btn active" onclick="setLanguage('hu')">HU</button>
+          <span class="lang-divider">|</span>
+          <button type="button" id="btn-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
+        </nav>
+      </div>
+
+      <a href="../index.html" class="logo-card compact-logo-card">
+        <img src="../images/CsMlogo.svg" alt="CsM Logo" class="site-logo" fetchpriority="high">
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <header class="category-page-header">
+      <h1 id="category-title"></h1>
+      <p id="category-intro" class="category-intro"></p>
+    </header>
+
+    <div id="groups-container" class="groups-container"></div>
+  </main>
+
+  <!-- FULL-RESOLUTION LIGHTBOX -->
+  <div id="lightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Full resolution image">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close">&times;</button>
+    <img id="lightbox-img" class="lightbox-image" src="" alt="">
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p id="copyright-text" class="copyright"></p>
+    </div>
+  </footer>
+
+  <script src="../config.js"></script>
+  <script src="page-config.js"></script>
+  <script>
+    let currentLang = localStorage.getItem('siteLang') || SITE_CONFIG.defaultLang;
+    try {
+      localStorage.setItem('siteLang', currentLang);
+    } catch (e) {}
+
+    const expandedGroups = new Set();
+
+    const firstImageCache = {};
+    const fullImagesCache = {};
+    const remainingPromises = {};
+
+    // Priority queues: 'high' = expanded group, 'normal' = first images, 'low' = background remaining images
+    const queues = {
+      high: [],
+      normal: [],
+      low: []
+    };
+    let activeWorkers = 0;
+    const MAX_CONCURRENT_PROBES = 4;
+
+    function pickNextTask() {
+      // If high-priority tasks are waiting and at least 1 worker is free, let high go first
+      if (queues.high.length > 0 && activeWorkers < MAX_CONCURRENT_PROBES) {
+        return queues.high.shift();
+      }
+      // Keep 1 slot open for high-priority tasks when low-priority tasks are running
+      if (queues.high.length > 0 && activeWorkers >= MAX_CONCURRENT_PROBES) {
+        return null;
+      }
+      return queues.normal.shift() || (activeWorkers < MAX_CONCURRENT_PROBES - 1 || queues.normal.length === 0 ? queues.low.shift() : null);
+    }
+
+    function runQueue() {
+      while (activeWorkers < MAX_CONCURRENT_PROBES) {
+        const nextTask = pickNextTask();
+        if (!nextTask) break;
+
+        activeWorkers++;
+        const { imgPath, resolve } = nextTask;
+        const img = new Image();
+        img.onload = () => {
+          activeWorkers--;
+          resolve(true);
+          runQueue();
+        };
+        img.onerror = () => {
+          activeWorkers--;
+          resolve(false);
+          runQueue();
+        };
+        img.src = imgPath;
+      }
+    }
+
+    function enqueueImageCheck(imgPath, priority = 'normal') {
+      return new Promise(resolve => {
+        if (priority === 'high') {
+          queues.high.unshift({ imgPath, resolve });
+        } else {
+          queues[priority].push({ imgPath, resolve });
+        }
+        runQueue();
+      });
+    }
+
+    // Stage 1: Check only <folder>/<folder>-1.jpg
+    async function probeFirstImage(folderName, priority = 'normal') {
+      if (Object.prototype.hasOwnProperty.call(firstImageCache, folderName)) {
+        return firstImageCache[folderName];
+      }
+
+      const firstPath = `${folderName}/${folderName}-1.jpg`;
+      const exists = await enqueueImageCheck(firstPath, priority);
+      const result = exists ? firstPath : null;
+
+      if (!Object.prototype.hasOwnProperty.call(firstImageCache, folderName)) {
+        firstImageCache[folderName] = result;
+      }
+      if (!exists) {
+        fullImagesCache[folderName] = [];
+      }
+      return firstImageCache[folderName];
+    }
+
+    // Stage 2: Load remaining images (<folder>/<folder>-2.jpg, -3.jpg, ...)
+    async function loadAllFolderImages(folderName, priority = 'low', knownCount = null) {
+      if (fullImagesCache[folderName]) {
+        return fullImagesCache[folderName];
+      }
+
+      if (!remainingPromises[folderName]) {
+        remainingPromises[folderName] = (async () => {
+          const firstImg = await probeFirstImage(folderName, priority);
+          if (!firstImg) {
+            fullImagesCache[folderName] = [];
+            return [];
+          }
+
+          const found = [firstImg];
+          const limit = knownCount && knownCount > 0 ? knownCount : 100;
+
+          if (knownCount && knownCount > 1) {
+            // Queue all known remaining indices together for faster high-priority loading
+            const candidates = [];
+            for (let index = 2; index <= limit; index++) {
+              candidates.push(`${folderName}/${folderName}-${index}.jpg`);
+            }
+            const activePriority = remainingPromises[folderName]._priority || priority;
+            const results = await Promise.all(
+              candidates.map(path =>
+                enqueueImageCheck(path, activePriority).then(exists => ({ path, exists }))
+              )
+            );
+            for (const item of results) {
+              if (item.exists) {
+                found.push(item.path);
+              }
+            }
+          } else {
+            let index = 2;
+            while (index <= limit) {
+              const imgPath = `${folderName}/${folderName}-${index}.jpg`;
+              const activePriority = remainingPromises[folderName]._priority || priority;
+              const exists = await enqueueImageCheck(imgPath, activePriority);
+              if (exists) {
+                found.push(imgPath);
+                index++;
+              } else {
+                break;
+              }
+            }
+          }
+
+          fullImagesCache[folderName] = found;
+          return found;
+        })();
+        remainingPromises[folderName]._priority = priority;
+      } else if (priority === 'high') {
+        remainingPromises[folderName]._priority = 'high';
+      }
+
+      return remainingPromises[folderName];
+    }
+
+    const LIGHTBOX = document.getElementById('lightbox');
+    const LIGHTBOX_IMG = document.getElementById('lightbox-img');
+    const LIGHTBOX_CLOSE = document.getElementById('lightbox-close');
+
+    function openLightbox(src, alt) {
+      LIGHTBOX_IMG.src = src;
+      LIGHTBOX_IMG.alt = alt;
+      LIGHTBOX.classList.add('open');
+    }
+
+    function closeLightbox() {
+      LIGHTBOX.classList.remove('open');
+      LIGHTBOX_IMG.src = '';
+    }
+
+    LIGHTBOX_CLOSE.addEventListener('click', closeLightbox);
+    LIGHTBOX.addEventListener('click', (e) => {
+      if (e.target === LIGHTBOX) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && LIGHTBOX.classList.contains('open')) {
+        closeLightbox();
+      }
+    });
+
+    function buildSlideshow(images, groupTitle, expectedCount = null) {
+      const totalSlots = Math.max(images.length, expectedCount || 0);
+      let currentSlide = 0;
+      const thumbButtons = [];
+      const thumbImages = [];
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'slideshow';
+
+      const stage = document.createElement('div');
+      stage.className = 'slideshow-stage';
+
+      const imgEl = document.createElement('img');
+      imgEl.className = 'slideshow-image';
+      imgEl.src = images[0];
+      imgEl.alt = `${groupTitle} - 1`;
+      imgEl.addEventListener('click', () => {
+        if (imgEl.src) openLightbox(imgEl.src, imgEl.alt);
+      });
+      stage.appendChild(imgEl);
+
+      const counter = document.createElement('div');
+      counter.className = 'slide-counter';
+      counter.textContent = totalSlots > 1 ? `1 / ${totalSlots}` : `1 / ${images.length}`;
+
+      function showSlide(newIndex) {
+        if (images.length === 0) return;
+        const maxSelectable = images.length;
+        const targetIdx = ((newIndex % maxSelectable) + maxSelectable) % maxSelectable;
+        currentSlide = targetIdx;
+        imgEl.src = images[currentSlide];
+        imgEl.alt = `${groupTitle} - ${currentSlide + 1}`;
+        counter.textContent = `${currentSlide + 1} / ${totalSlots || images.length}`;
+
+        thumbButtons.forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === currentSlide);
+        });
+      }
+
+      if (totalSlots > 1) {
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'slide-btn prev';
+        prevBtn.setAttribute('aria-label', 'Previous image');
+        prevBtn.innerHTML = '&#10094;';
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'slide-btn next';
+        nextBtn.setAttribute('aria-label', 'Next image');
+        nextBtn.innerHTML = '&#10095;';
+
+        prevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showSlide(currentSlide - 1);
+        });
+        nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showSlide(currentSlide + 1);
+        });
+
+        stage.appendChild(prevBtn);
+        stage.appendChild(nextBtn);
+      }
+
+      wrapper.appendChild(stage);
+
+      if (totalSlots > 1) {
+        wrapper.appendChild(counter);
+
+        const thumbStrip = document.createElement('div');
+        thumbStrip.className = 'thumbnail-strip';
+
+        for (let idx = 0; idx < totalSlots; idx++) {
+          const thumbBtn = document.createElement('button');
+          thumbBtn.type = 'button';
+          const isLoaded = idx < images.length;
+          thumbBtn.className = `thumb-btn${idx === 0 ? ' active' : ''}${isLoaded ? '' : ' is-placeholder'}`;
+          thumbBtn.setAttribute('aria-label', `${groupTitle} thumbnail ${idx + 1}`);
+          thumbBtn.disabled = !isLoaded;
+
+          if (isLoaded) {
+            const thumbImg = document.createElement('img');
+            thumbImg.src = images[idx];
+            thumbImg.alt = `${groupTitle} thumbnail ${idx + 1}`;
+            thumbBtn.appendChild(thumbImg);
+            thumbImages[idx] = thumbImg;
+          } else {
+            thumbImages[idx] = null;
+          }
+
+          thumbBtn.addEventListener('click', () => {
+            if (idx < images.length) showSlide(idx);
+          });
+
+          thumbButtons.push(thumbBtn);
+          thumbStrip.appendChild(thumbBtn);
+        }
+
+        wrapper.appendChild(thumbStrip);
+      }
+
+      wrapper.syncImages = function (updatedImages) {
+        images = updatedImages;
+        counter.textContent = `${currentSlide + 1} / ${Math.max(images.length, expectedCount || 0)}`;
+
+        for (let idx = 0; idx < images.length; idx++) {
+          const btn = thumbButtons[idx];
+          if (!btn) continue;
+          btn.disabled = false;
+          btn.classList.remove('is-placeholder');
+          if (!thumbImages[idx]) {
+            const thumbImg = document.createElement('img');
+            thumbImg.src = images[idx];
+            thumbImg.alt = `${groupTitle} thumbnail ${idx + 1}`;
+            btn.appendChild(thumbImg);
+            thumbImages[idx] = thumbImg;
+          }
+        }
+      };
+
+      return wrapper;
+    }
+
+    function getCollapseLabel(lang, globalText) {
+      if (globalText && globalText.collapseBtn) {
+        return globalText.collapseBtn;
+      }
+      return lang === 'en' ? '▲ Collapse' : '▲ Összecsukás';
+    }
+
+    function attachThumbnail(summaryBtn, firstImg, groupTitle) {
+      if (!firstImg || summaryBtn.querySelector('.group-preview-thumb')) return;
+      const previewImg = document.createElement('img');
+      previewImg.src = firstImg;
+      previewImg.alt = `${groupTitle} preview`;
+      previewImg.className = 'group-preview-thumb';
+      summaryBtn.prepend(previewImg);
+    }
+
+    function renderPage(lang) {
+      const globalText = SITE_CONFIG.text[lang];
+      const pageTitle = PAGE_CONFIG.title[lang] || PAGE_CONFIG.title.hu;
+      const collapseLabel = getCollapseLabel(lang, globalText);
+
+      document.getElementById('doc-title').textContent = `${pageTitle} – ${globalText.pageTitle}`;
+      document.getElementById('back-home-link').textContent = globalText.backHome;
+      document.getElementById('copyright-text').textContent = globalText.copyright;
+      document.getElementById('category-title').textContent = pageTitle;
+
+      const introEl = document.getElementById('category-intro');
+      const introText = PAGE_CONFIG.intro ? PAGE_CONFIG.intro[lang] : '';
+      introEl.textContent = introText;
+      introEl.style.display = introText ? 'block' : 'none';
+
+      const container = document.getElementById('groups-container');
+      container.innerHTML = '';
+
+      const groupJobs = [];
+
+      for (let i = 0; i < PAGE_CONFIG.groups.length; i++) {
+        const group = PAGE_CONFIG.groups[i];
+        const groupTitle = group.title[lang] || group.title.hu;
+        const isExpanded = expandedGroups.has(i);
+
+        const section = document.createElement('section');
+        section.className = `work-group${isExpanded ? ' is-expanded' : ''}`;
+
+        const summaryBtn = document.createElement('button');
+        summaryBtn.type = 'button';
+        summaryBtn.className = 'group-summary-btn';
+        summaryBtn.setAttribute('aria-expanded', String(isExpanded));
+
+        const heading = document.createElement('h2');
+        heading.textContent = groupTitle;
+        summaryBtn.appendChild(heading);
+
+        const bodyDiv = document.createElement('div');
+        bodyDiv.className = 'group-expanded-body';
+        bodyDiv.style.display = isExpanded ? 'block' : 'none';
+
+        function createCollapseButton(positionClass) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `collapse-btn ${positionClass}`;
+          btn.textContent = collapseLabel;
+          btn.addEventListener('click', () => {
+            expandedGroups.delete(i);
+            bodyDiv.style.display = 'none';
+            section.classList.remove('is-expanded');
+            summaryBtn.style.display = 'flex';
+            summaryBtn.setAttribute('aria-expanded', 'false');
+            section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+          return btn;
+        }
+
+        bodyDiv.appendChild(createCollapseButton('collapse-top'));
+
+        const expandedHeading = document.createElement('h2');
+        expandedHeading.className = 'group-expanded-title';
+        expandedHeading.textContent = groupTitle;
+        bodyDiv.appendChild(expandedHeading);
+
+        const descText = group.description ? group.description[lang] : '';
+        if (descText && descText.trim() !== '') {
+          const p = document.createElement('p');
+          p.className = 'group-description';
+          p.textContent = descText;
+          bodyDiv.appendChild(p);
+        }
+
+        const slideshowSlot = document.createElement('div');
+        slideshowSlot.className = 'slideshow-slot';
+        bodyDiv.appendChild(slideshowSlot);
+
+        if (group.youtubeId && group.youtubeId.trim() !== '') {
+          const videoWrapper = document.createElement('div');
+          videoWrapper.className = 'video-wrapper';
+
+          const iframe = document.createElement('iframe');
+          iframe.src = `https://www.youtube-nocookie.com/embed/${group.youtubeId.trim()}`;
+          iframe.title = `${groupTitle} video`;
+          iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+          iframe.setAttribute('frameborder', '0');
+          iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+          iframe.setAttribute('allowfullscreen', '');
+
+          videoWrapper.appendChild(iframe);
+          bodyDiv.appendChild(videoWrapper);
+        }
+
+        if (group.externalLink && group.externalLink.url) {
+          const linkWrap = document.createElement('p');
+          linkWrap.className = 'group-external-link';
+
+          const a = document.createElement('a');
+          const url = group.externalLink.url.trim();
+          const isExternal = /^https?:\/\//i.test(url);
+
+          a.href = url;
+          if (isExternal) {
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+          }
+          a.className = 'text-link';
+          a.textContent = group.externalLink[lang] || group.externalLink.hu || url;
+
+          linkWrap.appendChild(a);
+          bodyDiv.appendChild(linkWrap);
+        }
+
+        bodyDiv.appendChild(createCollapseButton('collapse-bottom'));
+
+        const expectedCount = group.count || group.imageCount || null;
+        let slideshowEl = null;
+        let renderedSlideCount = 0;
+
+        function ensureSlideshow(initialImages) {
+          if (!initialImages || initialImages.length === 0) return;
+          if (!slideshowEl) {
+            slideshowEl = buildSlideshow(initialImages, groupTitle, expectedCount);
+            slideshowSlot.innerHTML = '';
+            slideshowSlot.appendChild(slideshowEl);
+            renderedSlideCount = initialImages.length;
+          } else if (initialImages.length > renderedSlideCount && typeof slideshowEl.syncImages === 'function') {
+            slideshowEl.syncImages(initialImages);
+            renderedSlideCount = initialImages.length;
+          }
+        }
+
+        function loadGroupImages(priority) {
+          if (!group.folder) return;
+          if (fullImagesCache[group.folder]) {
+            ensureSlideshow(fullImagesCache[group.folder]);
+            return;
+          }
+          if (firstImageCache[group.folder]) {
+            ensureSlideshow([firstImageCache[group.folder]]);
+          } else if (expectedCount && expectedCount > 1) {
+            probeFirstImage(group.folder, priority).then(firstImg => {
+              if (firstImg) ensureSlideshow([firstImg]);
+            });
+          }
+          loadAllFolderImages(group.folder, priority, expectedCount).then(images => {
+            ensureSlideshow(images);
+          });
+        }
+
+        summaryBtn.addEventListener('click', () => {
+          expandedGroups.add(i);
+          summaryBtn.style.display = 'none';
+          bodyDiv.style.display = 'block';
+          section.classList.add('is-expanded');
+          summaryBtn.setAttribute('aria-expanded', 'true');
+          loadGroupImages('high');
+        });
+
+        summaryBtn.style.display = isExpanded ? 'none' : 'flex';
+
+        section.appendChild(summaryBtn);
+        section.appendChild(bodyDiv);
+        container.appendChild(section);
+
+        if (group.folder) {
+          groupJobs.push({
+            index: i,
+            folder: group.folder,
+            summaryBtn,
+            groupTitle,
+            isExpanded,
+            loadGroupImages
+          });
+        }
+      }
+
+      // Phase 1: Check first images of all groups (high priority if already expanded)
+      const firstImagePromises = groupJobs.map(job => {
+        const prio = job.isExpanded ? 'high' : 'normal';
+        return probeFirstImage(job.folder, prio).then(firstImg => {
+          if (firstImg) {
+            attachThumbnail(job.summaryBtn, firstImg, job.groupTitle);
+          }
+          if (job.isExpanded) {
+            job.loadGroupImages('high');
+          }
+        });
+      });
+
+      // Phase 2: Once first images have been queued, load remaining images in background
+      Promise.all(firstImagePromises).then(() => {
+        for (const job of groupJobs) {
+          const prio = expandedGroups.has(job.index) ? 'high' : 'low';
+          job.loadGroupImages(prio);
+        }
+      });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      try {
+        localStorage.setItem('siteLang', lang);
+      } catch (e) {}
+      document.documentElement.lang = lang;
+
+      document.getElementById('btn-hu').classList.toggle('active', lang === 'hu');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+      renderPage(lang);
+    }
+
+    setLanguage(currentLang);
+  </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title id="doc-title">CsM kéziszövő</title>
   <link rel="preload" as="image" href="../images/CsMlogo.svg" fetchpriority="high">
   <link rel="preload" as="image" href="../images/header-bg.jpg" fetchpriority="high">
