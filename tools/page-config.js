@@ -60,6 +60,17 @@ const PAGE_CONFIG = {
       }
     },
     {
+      folder: "group-106",
+      title: {
+        hu: "Szalagszövő",
+        en: "Inkle loom"
+      },
+      description: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
       folder: "group-104",
       title: {
         hu: "Sodringoló",
@@ -84,10 +95,10 @@ const PAGE_CONFIG = {
       youtubeId: "jqe8bw9Qw9k",
     },
     {
-      folder: "group-106",
+      folder: "group-107",
       title: {
-        hu: "Szalagszövő",
-        en: "Inkle loom"
+        hu: "Akril sodringoló",
+        en: "Acril braiding machine"
       },
       description: {
         hu: "...",
