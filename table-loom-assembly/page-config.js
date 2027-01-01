@@ -8,8 +8,8 @@ const INSTRUCTION_CONFIG = {
   },
 
   title: {
-    hu: "Asztali szövőszék",
-    en: "DIY table loom"
+    hu: "...",
+    en: "..."
   },
 
   intro: {
@@ -60,6 +60,166 @@ const INSTRUCTION_CONFIG = {
     {
       type: "image",
       file: "images/osszerakas003.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas004.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas005.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas006.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas007.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas008.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas009.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas010.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas011.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas012.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas013.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas014.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas015.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas016.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas017.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas018.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas019.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas020.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas021.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas022.jpg",
+      alt: {
+        hu: "...",
+        en: "..."
+      }
+    },
+    {
+      type: "image",
+      file: "images/osszerakas023.jpg",
       caption: {
         hu: "...",
         en: "..."
