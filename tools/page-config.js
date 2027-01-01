@@ -48,7 +48,9 @@ const PAGE_CONFIG = {
         url: "../table-loom-assembly/index.html",
         hu: "Bővebben az összerakásról →",
         en: "Read more about the assembly →"
-      }
+      },
+      // Example: for https://www.youtube.com/watch?v=dQw4w9WgXcQ, the ID is "dQw4w9WgXcQ"
+      youtubeId: "VAlj-qBK-Po",
     },
     {
       folder: "group-103",
