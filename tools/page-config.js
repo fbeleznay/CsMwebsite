@@ -43,7 +43,7 @@ const PAGE_CONFIG = {
         hu: "...",
         en: "..."
       },
-      count: 2,
+      count: 5,
       externalLink: {
         url: "../table-loom-assembly/index.html",
         hu: "Bővebben az összerakásról →",
